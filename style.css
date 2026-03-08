@@ -5,6 +5,7 @@ body {
     display: flex; 
     justify-content: center; 
     padding-top: 50px;
+    margin: 0;
 }
 .dashboard { 
     border: 2px solid #333; 
@@ -12,6 +13,7 @@ body {
     border-radius: 15px; 
     background: #000; 
     width: 90%; 
+    max-width: 400px;
     text-align: center;
 }
 .status-box { 
@@ -28,6 +30,7 @@ button {
     color: white; 
     border: 1px solid #444; 
     border-radius: 5px;
+    font-weight: bold;
 }
 .btn-broadcast:hover { background: #28a745; border-color: #fff; }
 .btn-stealth:hover { background: #dc3545; border-color: #fff; }

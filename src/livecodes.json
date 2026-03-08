@@ -1,0 +1,32 @@
+{
+  "title": "Untitled Project",
+  "description": "",
+  "head": "<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+  "htmlAttrs": "lang=\"en\" class=\"\"",
+  "tags": [],
+  "activeEditor": "style",
+  "markup": {
+    "language": "html",
+    "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Socialbutt CEO Panel</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <div class=\"dashboard\">\n        <h1>🚀 SOCIALBUTT CEO</h1>\n        <div id=\"status-display\" class=\"status-box\">SYSTEM: STEALTH</div>\n        \n        <div class=\"controls\">\n            <button onclick=\"toggleMode('Y')\" class=\"btn-broadcast\">ENABLE BROADCAST (Y)</button>\n            <button onclick=\"toggleMode('N')\" class=\"btn-stealth\">ENABLE STEALTH (N)</button>\n        </div>\n\n        <div class=\"links\">\n            <h3>Quick Launch</h3>\n            <button onclick=\"launch('fb')\">Facebook Manager</button>\n            <button onclick=\"launch('tt')\">TikTok Manager</button>\n            <button onclick=\"launch('fanvue')\" style=\"border-color: #00aff0;\">Open Fanvue</button>\n            <button onclick=\"launch('fansly')\" style=\"border-color: #5bbaff;\">Open Fansly</button>\n        </div>\n    </div>\n    <script src=\"script.js\"></script>\n</body>\n</html>\n"
+  },
+  "style": {
+    "language": "css",
+    "content": "body { \n    background: #0d0d0d; \n    color: #00ff41; \n    font-family: 'Courier New', monospace; \n    display: flex; \n    justify-content: center; \n    padding-top: 50px;\n    margin: 0;\n}\n.dashboard { \n    border: 2px solid #333; \n    padding: 20px; \n    border-radius: 15px; \n    background: #000; \n    width: 90%; \n    max-width: 400px;\n    text-align: center;\n}\n.status-box { \n    margin: 15px 0; \n    padding: 10px; \n    border: 1px solid #00ff41; \n    font-weight: bold;\n}\nbutton { \n    width: 100%; \n    padding: 12px; \n    margin: 5px 0; \n    background: #1a1a1a; \n    color: white; \n    border: 1px solid #444; \n    border-radius: 5px;\n    font-weight: bold;\n}\n.btn-broadcast:hover { background: #28a745; border-color: #fff; }\n.btn-stealth:hover { background: #dc3545; border-color: #fff; }\n"
+  },
+  "script": {
+    "language": "javascript",
+    "content": "// 1. Initial State (Starts in Stealth for Privacy)\nlet currentMode = 'N';\n\n// 2. Your Professional Brand Links\nconst socialUrls = {\n    fb: 'https://business.facebook.com',\n    tt: 'https://www.tiktok.com',\n    fanvue: 'https://www.fanvue.com/marshmallowkitty',\n    fansly: 'https://fansly.com/meankitti'\n};\n\n// 3. The (y/n) Privacy Gate Logic\nfunction toggleMode(val) {\n    currentMode = val;\n    const display = document.getElementById('status-display');\n    \n    if (val === 'Y') {\n        display.innerText = \"SYSTEM: BROADCAST ACTIVE\";\n        display.style.color = \"#28a745\"; // Green for Active\n    } else {\n        display.innerText = \"SYSTEM: STEALTH ACTIVE\";\n        display.style.color = \"#dc3545\"; // Red for Locked\n    }\n}\n\n// 4. The Quick Launch Protector\nfunction launch(platform) {\n    if (currentMode === 'Y') {\n        // Only opens if Mode is 'Y'\n        window.open(socialUrls[platform], '_blank');\n    } else {\n        // Block access if in Stealth Mode\n        alert(\"🔒 ACCESS DENIED: Enable Broadcast Mode first to protect privacy.\");\n    }\n}\n"
+  },
+  "stylesheets": [],
+  "scripts": [],
+  "cssPreset": "",
+  "processors": [],
+  "customSettings": {},
+  "imports": {},
+  "types": {},
+  "tests": {
+    "language": "typescript",
+    "content": ""
+  },
+  "version": "48"
+}
